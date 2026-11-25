@@ -394,6 +394,7 @@ class Candidate:
     fixes: list[str] = field(default_factory=list)
     notes: str = ""
     shots: list[bytes] = field(default_factory=list)
+    comparison_notes: str = ""
 
 
 @dataclass
@@ -636,6 +637,9 @@ class Pipeline:
             notes.append((f"from {angle}", parent_first, str(answer.get("issues", ""))))
         kept = bool(gaps) and sum(gaps) / len(gaps) >= -JUDGE_DRAW
         self.gate_notes = gate_notes(notes, kept)
+        selected = child if kept else parent
+        if self.gate_notes:
+            selected.comparison_notes = self.gate_notes
         return kept
 
     def fits(self, call: Call) -> bool:
@@ -920,6 +924,12 @@ class Pipeline:
             for number, (model, effort) in enumerate(step.rewrites):
                 request_id = REWRITE_BASE * (index + 1) + 10 * position + number
                 extra = self.gate_notes if "gate" in step.info else ""
+                if step.patch and parent.comparison_notes:
+                    extra = parent.comparison_notes + (
+                        "\nCheck these observations against the reference and this module's views. "
+                        "Repair the clearest visible mismatch in the geometry or surface of its part. "
+                        "Preserve features that already match, including neighboring parts and their proportions."
+                    )
                 call = self.rewrite_call(request_id, model, effort, parent, focus, extra, step.patch)
                 if step.fallback and not self.fits(call):
                     call = self.rewrite_call(request_id, *step.fallback, parent, focus, extra, step.patch)
