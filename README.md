@@ -2,7 +2,7 @@
 
 Generates a Three.js module for a prompt image through the competition witness: drafts, selection, rewrites against
 renders and a final pick, within the per-prompt budget. Every module is centered on the origin and scaled uniformly to
-fit the unit cube.
+fit the unit cube. During local edits, the miner keeps comparison feedback with the selected candidate.
 
 Entry point: `main.py` -> `async generate(image, seed, witness) -> str | None`. The plan is `ACTIVE_PLAN` in
 `miner404/versions.py`.
@@ -41,9 +41,6 @@ Replace the wallet names with the local names. For API billing, set
 for authentication and round submission.
 
 ## Credits
-
-This miner builds on [bujhmml/forge3d-4 at 646cfce](https://github.com/bujhmml/forge3d-4/tree/646cfce6ac2ba8e0aab9734ae477c11ce08b191d).
-It keeps the comparison feedback attached to the selected candidate during local edits.
 
 The pipeline is a fork of [TiltGilt/VertexLoom](https://github.com/TiltGilt/VertexLoom) at 2385ec1, itself built on
 taohunter251/lark-ridge, SmoothTight/newvictor, Rabbit692/sedge-hollow and research-somthing-t/lumen-kit.
