@@ -1,11 +1,6 @@
-# Image to Three.js miner
+# SN17 miner V37c Stop5
 
-Generates a Three.js module for a prompt image through the competition witness: drafts, selection, rewrites against
-renders and a final pick, within the per-prompt budget. Every module is centered on the origin and scaled uniformly to
-fit the unit cube. During local edits, the miner keeps comparison feedback with the selected candidate.
-
-Entry point: `main.py` -> `async generate(image, seed, witness) -> str | None`. The plan is `ACTIVE_PLAN` in
-`miner404/versions.py`.
+The miner carries geometry, lettering, materials and judge feedback across up to five refinement steps. The official launcher imports the async generate function from main.py.
 
 ## Install
 
@@ -15,7 +10,7 @@ launcher, the proof parameters and the miner runtime compatible with witness 0.3
 
 ```sh
 git clone https://github.com/404-Repo/404-gen-subnet.git ../404-sdk
-git -C ../404-sdk checkout --detach 9fd95d9616cccfe93e8a5b89a6b47e54279e6501
+git -C ../404-sdk checkout --detach fe1029dc34aa96432cdb40bd36fd0cc61c7fd5f6
 python3.13 -m venv .venv-live
 . .venv-live/bin/activate
 python -m pip install -r requirements.txt ../404-sdk/miner-runtime
@@ -37,15 +32,9 @@ python "$sdk/miner-runtime/run.py" --source "$PWD" --competition-branch main \
 
 Replace the wallet names with the local names. For API billing, set
 `OPENAI_API_KEY` locally and add `--api`. See the
-[official miner guide](https://github.com/404-Repo/404-gen-subnet/blob/9fd95d9616cccfe93e8a5b89a6b47e54279e6501/miner-reference/README.md)
+[official miner guide](https://github.com/404-Repo/404-gen-subnet/blob/fe1029dc34aa96432cdb40bd36fd0cc61c7fd5f6/miner-reference/README.md)
 for authentication and round submission.
 
 ## Credits
 
-The pipeline is a fork of [TiltGilt/VertexLoom](https://github.com/TiltGilt/VertexLoom) at 2385ec1, itself built on
-taohunter251/lark-ridge, SmoothTight/newvictor, Rabbit692/sedge-hollow and research-somthing-t/lumen-kit.
-
-A budget reserve setting is adapted from the public round-5 submissions taohunter251/knot-stack and
-bottleneck-earbud/plover-gate.
-
-`miner404/patch.py` and the SEARCH/REPLACE edit format come from kaito0311/3d-gen-sub (MIT License, see `NOTICE.md`).
+Based on [bottleneck-earbud/sanderling-tarn-wick](https://github.com/bottleneck-earbud/sanderling-tarn-wick/tree/47c7f428b44c9eb15eadbf9d4b66ae8888a49755). Changes include edit history, the refinement limit and launcher integration. See NOTICE.md for the MIT-covered components. No general license for the remaining upstream code was identified.
